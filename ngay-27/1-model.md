@@ -4,14 +4,14 @@ Cách làm: [docs/03](../docs/03-tram-1-mo-hinh.md). Trả lời theo **thực t
 
 ## Ba câu hỏi
 
-- Ai trả tiền: <!-- TODO: ai ký séc, ai bấm thanh toán HÔM NAY? Một cá nhân, một doanh nghiệp, hay một đối tác chia doanh thu? -->
-- Ai dùng: <!-- TODO: ai mở sản phẩm hằng ngày, hằng tuần? Có phải cùng người trả tiền không? -->
-- Chạm người dùng cuối: <!-- TODO: có bên trung gian không? Có thì bạn chạm người dùng cuối qua bề mặt cụ thể nào (app, cuộc gọi, dữ liệu, thương hiệu)? Không có trung gian thì ghi "Không có trung gian" và vì sao -->
+- Ai trả tiền: Từng cá nhân tự bấm thanh toán gói tháng 99.000đ trong app Keeply. Không có công ty nào ký hợp đồng, không có đối tác chia doanh thu.
+- Ai dùng: Chính người trả tiền đó: họ tự cài app, tự cho Keeply nghe cuộc họp của mình và tự đọc biên bản. Người trả tiền và người dùng là một.
+- Chạm người dùng cuối: Không có trung gian. Keeply bán thẳng qua quảng cáo tới cá nhân, người dùng đăng ký tài khoản trực tiếp với Keeply, nên Keeply có đủ dữ liệu sử dụng (cuộc họp, biên bản, thanh toán) và thương hiệu Keeply là thứ người dùng thấy.
 
 ## Câu chốt loại
 
-- Loại: <!-- TODO: chọn MỘT: B2C / B2B / B2B2C -->
-- Câu chốt: <!-- TODO: một câu có "vì". Mẫu: "Chúng tôi là B2B2C vì tiền đến từ [X], người dùng thật là khách của [X], và chúng tôi chạm được họ qua [bề mặt cụ thể]." -->
+- Loại: B2C
+- Câu chốt: Keeply là B2C vì tiền đến từ chính cá nhân tự bấm trả 99.000đ/tháng, người dùng hằng tuần cũng là người đó, và Keeply chạm họ trực tiếp qua app của mình mà không qua doanh nghiệp hay đối tác nào đứng giữa.
 
 ## Bộ chỉ số của mô hình: đo được hay chưa
 
@@ -21,11 +21,19 @@ Chép **mọi** chỉ số trong slide "Bộ chỉ số B2C / B2B / B2B2C" của
 - `Chưa đo được, làm được trong 2 tuần`: cột 3 ghi cần gì;
 - `Chưa biết cách đo`: cột 3 ghi vì sao. Ô này ghi thật, không giấu.
 
+Đóng vai người vận hành Keeply, hỏi "số này nằm ở hệ thống nào". Chưa mở Khối 2 ở trạm này.
+
 | Chỉ số | Trạng thái | Số nằm ở đâu / cần gì để đo |
 |---|---|---|
-| <!-- TODO: tên chỉ số trong deck --> | <!-- TODO --> | <!-- TODO --> |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Kích hoạt (tài khoản mới tạo xong biên bản đầu tiên) | Chưa đo được, làm được trong 2 tuần | Cần gắn sự kiện `transcript_completed` (cuộc họp ≥ 10 phút, biên bản tạo xong) vào bảng sự kiện app, nối với ngày đăng ký |
+| Giữ chân theo cohort (tuần 1 / tuần 4) của người trả tiền | Chưa đo được, làm được trong 2 tuần | Bảng sự kiện app + bảng thanh toán; cần ghép mã người dùng hai bảng và dựng bảng cohort theo tuần trả tiền đầu tiên |
+| Nhịp dùng tự nhiên (số cuộc họp mỗi người mỗi tuần) | Chưa đo được, làm được trong 2 tuần | Cùng sự kiện `transcript_completed`; chờ đủ 2 tuần dữ liệu để thấy nhịp theo tuần |
+| Chuyển đổi miễn phí → trả tiền | Đo được hôm nay | Cổng thanh toán (ngày trả tiền đầu) ghép với bảng đăng ký tài khoản |
+| Tỷ lệ rời bỏ (huỷ gia hạn) mỗi tháng của người trả tiền | Đo được hôm nay | Cổng thanh toán / App Store, Google Play: báo cáo huỷ gia hạn theo tháng |
+| CAC mỗi người trả tiền | Đo được hôm nay | Khối 1: 420.000đ; nguồn gốc là chi tiêu tài khoản quảng cáo ÷ người trả tiền mới |
+| Hoàn vốn CAC (tháng) | Đo được hôm nay | Tính từ Khối 1: CAC 420.000đ ÷ lãi gộp 71.000đ ≈ 5,9 tháng |
+| Chi phí AI mỗi người trả tiền | Đo được hôm nay | Khối 1: 28.000đ/tháng; nguồn gốc là hoá đơn nhà cung cấp mô hình chia theo log gọi mô hình của từng người |
+| Tỷ trọng người dùng nặng (chi phí AI cao) | Đo được hôm nay | Khối 1: 10% người trả tiền tốn 85.000đ/tháng; cần log chi phí theo người dùng để theo dõi hằng tuần |
+| Chi phí AI mỗi người dùng miễn phí | Đo được hôm nay | Khối 1: 2.500đ/tháng |
+| LTV thật theo cohort | Chưa biết cách đo | Sản phẩm mới, chưa có cohort nào sống đủ 12 tháng; hiện chỉ ước LTV bằng lãi gộp ÷ churn, chưa biết churn tháng đầu khác churn ổn định bao nhiêu |
+| Lý do huỷ gói | Chưa biết cách đo | App chưa có màn hỏi lý do khi huỷ, và huỷ qua App Store thì Keeply không thấy màn huỷ; chưa biết cách lấy câu trả lời từ người đã rời đi |
