@@ -98,7 +98,7 @@ Giờ tính từ lúc bắt đầu buổi. Giảng viên có thể xê dịch t�
 
 - Họ và tên: Nguyễn Xuân Khánh Linh
 - Mã học viên: 2A202603801
-- Lớp: <!-- Điền -->
+- Lớp: Track 1
 - Bài đã chọn: A · Keeply
 
 | Trạm | Ở đâu |
@@ -114,6 +114,6 @@ Giờ tính từ lúc bắt đầu buổi. Giảng viên có thể xê dịch t�
 
 <!-- Viết ở Trạm 5, sau khi đã tô màu dashboard. Mỗi dòng một câu, có số. -->
 
-- Đèn bật trước: <!-- Điền: id và tên chỉ số, đang bao nhiêu, màu gì (XANH / VÀNG / ĐỎ / XÁM) -->
-- Luật chạy đầu tiên: <!-- Điền: "Luật N", vì số nào trong Khối 2 vượt ngưỡng nào -->
-- Tôi sẽ KHÔNG: <!-- Điền: việc bạn sẽ không làm dù đèn đỏ (vế KHÔNG THÌ của luật đó) -->
+- Đèn bật trước: L1 · giữ chân tuần 4 của người trả tiền mới đang XÁM vì Khối 2 chưa tách người trả tiền, nhưng W4 của cả đợt đã rơi 37% → 34% → 20%, thấp xa mức đỏ 91,6%.
+- Luật chạy đầu tiên: Luật 1 ⏹ (đóng băng ngân sách quảng cáo) sẽ chạy ngay khi L1 tách theo người trả tiền trước 21/12/2026 cho ra 2 đợt liên tiếp < 91,6%; đợt 3 sau chiến dịch quảng cáo lớn chỉ còn 20% ở W4 là dấu hiệu sớm nhất.
+- Tôi sẽ KHÔNG: đổ thêm quảng cáo để bù số người mới, và không tặng giảm giá tháng thứ 2 cho người đã không còn dùng.
